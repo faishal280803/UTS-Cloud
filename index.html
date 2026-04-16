@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealtCare | Solusi Kesehatan Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-blue-600 tracking-tight">HealtCare</h1>
+            <div class="hidden md:flex space-x-6 text-sm font-semibold uppercase tracking-wider">
+                <a href="#upload" class="hover:text-blue-600 transition">Upload Dokumen</a>
+                <a href="#artikel" class="hover:text-blue-600 transition">Info Kesehatan</a>
+                <a href="#jadwal" class="hover:text-blue-600 transition">Jadwal Dokter</a>
+            </div>
+            <button class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition">
+                Darurat: 119
+            </button>
+        </nav>
+    </header>
+
+    <section class="bg-gradient-to-r from-blue-600 to-blue-500 text-white py-16">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-extrabold mb-4">Layanan Kesehatan dalam Genggaman</h2>
+            <p class="text-blue-100 max-w-2xl mx-auto">Kelola dokumen medis, pelajari tips kesehatan terbaru, dan cek jadwal dokter spesialis favorit Anda dengan mudah.</p>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-6 -mt-10 space-y-16 mb-20">
+
+        <section id="upload" class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 max-w-4xl mx-auto">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="bg-blue-100 p-3 rounded-lg text-blue-600">
+                    <i class="fas fa-file-medical text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold">Arsip Dokumen Medis</h3>
+                    <p class="text-sm text-gray-500">Unggah foto resep atau hasil pemeriksaan Anda.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div id="drop-zone" class="relative border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:bg-gray-50 transition cursor-pointer">
+                    <input type="file" id="file-input" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer">
+                    
+                    <div id="upload-prompt">
+                        <i class="fas fa-camera text-4xl text-gray-300 mb-3"></i>
+                        <p class="text-sm font-medium">Klik atau tarik foto ke sini</p>
+                        <p class="text-xs text-gray-400 mt-1">PNG, JPG up to 5MB</p>
+                    </div>
+
+                    <div id="preview-container" class="hidden">
+                        <img id="image-preview" src="#" class="max-h-48 mx-auto rounded-lg shadow-sm mb-3">
+                        <button type="button" id="remove-btn" class="text-xs text-red-500 font-bold hover:underline">
+                            Hapus & Ganti
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-400 mb-1">Nama Dokumen</label>
+                        <input type="text" placeholder="Misal: Resep Dokter 12 April" class="w-full p-2.5 bg-gray-50 border rounded-lg outline-none focus:ring-2 focus:ring-blue-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-400 mb-1">Catatan Singkat</label>
+                        <textarea placeholder="Tambahkan keterangan..." class="w-full p-2.5 bg-gray-50 border rounded-lg h-20 outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+                    </div>
+                    <button onclick="alert('Berhasil! (Simulasi: Foto telah diproses secara lokal)')" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition">
+                        Simpan ke Database
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="artikel">
+            <h3 class="text-2xl font-bold mb-8 text-center italic">Tips Kesehatan Minggu Ini</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl shadow-sm border overflow-hidden hover:shadow-md transition">
+                    <img src="https://images.unsplash.com/photo-1490818387583-1baba5e638af?auto=format&fit=crop&q=80&w=400" class="w-full h-40 object-cover">
+                    <div class="p-5">
+                        <span class="text-blue-600 text-xs font-bold uppercase">Nutrisi</span>
+                        <h4 class="font-bold mt-1">5 Buah untuk Detox Alami</h4>
+                        <p class="text-sm text-gray-600 mt-2">Bersihkan racun tubuh dengan konsumsi buah-buahan ini secara rutin...</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border overflow-hidden hover:shadow-md transition">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=400" class="w-full h-40 object-cover">
+                    <div class="p-5">
+                        <span class="text-green-600 text-xs font-bold uppercase">Lifestyle</span>
+                        <h4 class="font-bold mt-1">Pentingnya Stretching Pagi</h4>
+                        <p class="text-sm text-gray-600 mt-2">Hanya 5 menit stretching bisa meningkatkan produktivitas kerja Anda...</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border overflow-hidden hover:shadow-md transition">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&q=80&w=400" class="w-full h-40 object-cover">
+                    <div class="p-5">
+                        <span class="text-red-600 text-xs font-bold uppercase">Olahraga</span>
+                        <h4 class="font-bold mt-1">Panduan Lari untuk Pemula</h4>
+                        <p class="text-sm text-gray-600 mt-2">Jangan asal lari! Simak tips agar lutut tetap aman bagi pelari baru...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="jadwal" class="bg-white rounded-2xl shadow-sm border overflow-hidden">
+            <div class="p-6 border-b bg-gray-50">
+                <h3 class="text-xl font-bold">Jadwal Praktik Spesialis</h3>
+            </div>
+            <table class="w-full text-left">
+                <thead class="bg-gray-100 text-xs uppercase text-gray-500">
+                    <tr>
+                        <th class="px-6 py-3">Dokter</th>
+                        <th class="px-6 py-3">Spesialis</th>
+                        <th class="px-6 py-3">Hari</th>
+                        <th class="px-6 py-3">Waktu</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y text-sm">
+                    <tr>
+                        <td class="px-6 py-4 font-semibold text-blue-600">dr. Reza Rahadian</td>
+                        <td class="px-6 py-4">Jantung & Pembuluh</td>
+                        <td class="px-6 py-4 italic">Senin, Rabu</td>
+                        <td class="px-6 py-4">09:00 - 13:00</td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4 font-semibold text-blue-600">dr. Maudy Ayunda</td>
+                        <td class="px-6 py-4">Psikologi Klinis</td>
+                        <td class="px-6 py-4 italic">Selasa, Kamis</td>
+                        <td class="px-6 py-4">14:00 - 17:00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900 text-white py-10">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-gray-400 text-sm">&copy; 2024 HealtCare. Semua data bersifat statis untuk keperluan demo.</p>
+        </div>
+    </footer>
+
+    <script>
+        const fileInput = document.getElementById('file-input');
+        const uploadPrompt = document.getElementById('upload-prompt');
+        const previewContainer = document.getElementById('preview-container');
+        const imagePreview = document.getElementById('image-preview');
+        const removeBtn = document.getElementById('remove-btn');
+
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files;
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    imagePreview.src = event.target.result;
+                    uploadPrompt.classList.add('hidden');
+                    previewContainer.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        removeBtn.addEventListener('click', function() {
+            fileInput.value = '';
+            uploadPrompt.classList.remove('hidden');
+            previewContainer.classList.add('hidden');
+        });
+    </script>
+</body>
+</html>
